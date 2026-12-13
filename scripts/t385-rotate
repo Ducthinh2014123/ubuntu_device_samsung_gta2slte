@@ -1,0 +1,22 @@
+#!/bin/sh
+export DISPLAY=:0
+export XAUTHORITY=/home/ubuntu/.Xauthority
+export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u ubuntu 2>/dev/null || echo 1000)/bus"
+
+MODE="${1:-normal}"
+case "$MODE" in
+  normal)   MAT="1 0 0 0 1 0 0 0 1" ;;
+  left)     MAT="0 -1 1 1 0 0 0 0 1" ;;
+  inverted) MAT="-1 0 1 0 -1 1 0 0 1" ;;
+  right)    MAT="0 1 0 -1 0 1 0 0 1" ;;
+  *) echo "Usage: t385-rotate {normal|left|right|inverted}"; exit 1 ;;
+esac
+
+xrandr --output DSI-1 --rotate "$MODE"
+xinput set-prop "pointer:stmfts" "Coordinate Transformation Matrix" $MAT
+
+if pgrep -x onboard >/dev/null; then
+  pkill -x onboard
+  sleep 0.3
+  GDK_BACKEND=x11 nohup onboard >/tmp/onboard.log 2>&1 &
+fi

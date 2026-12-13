@@ -3,7 +3,7 @@ set -e
 mkdir -p /tmp/t385-cache
 mount /dev/disk/by-partlabel/cache /tmp/t385-cache
 cp /tmp/t385-cache/extlinux/extlinux.conf.server /tmp/t385-cache/extlinux/extlinux.conf
-printf '\x02' | dd of=/dev/disk/by-partlabel/param bs=1 count=1 conv=notrunc
+printf '\002' | dd of=/dev/disk/by-partlabel/param bs=1 count=1 conv=notrunc
 sync
 umount /tmp/t385-cache
 reboot

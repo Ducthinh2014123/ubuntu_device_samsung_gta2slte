@@ -96,7 +96,7 @@ apt-get install -y --no-install-recommends \
     kde-plasma-desktop kwin-x11 plasma-nm plasma-pa powerdevil bluedevil systemsettings konsole dolphin \
     breeze breeze-icon-theme hicolor-icon-theme librsvg2-common fonts-noto-core \
     mesa-utils libgl1-mesa-dri \
-    pipewire pipewire-pulse pipewire-alsa wireplumber alsa-utils \
+    pipewire pipewire-pulse pipewire-alsa wireplumber alsa-utils alsa-ucm-conf \
     bluez rfkill
 
 echo "en_US.UTF-8 UTF-8" > /etc/locale.gen

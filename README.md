@@ -10,15 +10,18 @@ Companion repositories (`ubuntu-24.04-server` branch):
 ## Contents
 
 - `boot/extlinux.conf.example` — lowercase `lk2nd`-compatible `extlinux.conf` for Desktop (`mmcblk1p2`)
+- `boot/extlinux.conf.kde.example` — lowercase `lk2nd`-compatible `extlinux.conf` for KDE Plasma (`root=LABEL=kde-root`)
 - `boot/extlinux.conf.gnome.example` — lowercase `lk2nd`-compatible `extlinux.conf` for GNOME (`root=LABEL=gnome-root`)
 - `boot/extlinux.conf.server.example` — lowercase `lk2nd`-compatible `extlinux.conf` for Server (`root=LABEL=server-root`, `mmcblk1p3`)
 - `audio/HiFi.conf` — PipeWire/ALSA UCM config for the `NXP TFA9890` bottom loudspeaker (requires `qcom,sd-lines = <0>;` in the kernel DTS)
 - `scripts/`
+  - `build_ubuntu_kde_sdcard.sh` — builds the 4 GB minimal Ubuntu 24.04 **KDE Plasma** microSD image (includes `sd0.dtb`, `apnhlos`+`modem` firmware links, `SM5703 GPIO 129` charging fix, `LightDM`, `zram` 75%, PipeWire, `wcn36xx`, USB SSH `10.15.19.82`)
   - `build_ubuntu_gnome_sdcard.sh` — builds the 4 GB minimal Ubuntu 24.04 **GNOME** microSD image (`gnome-shell`, `gnome-session`, `gnome-control-center`, `gnome-terminal`, `nautilus`, `lightdm`, `zram-tools`, PipeWire, `wcn36xx`, USB SSH `10.15.19.82`)
   - `build_ubuntu_server_sdcard.sh` — builds the 2 GB minimal headless Ubuntu 24.04 Server microSD image (`openssh-server`, `avahi-daemon`, `wcn36xx`, `htop`, `tmux`, `git`, `ufw`, `zram-tools`, MAC-matching USB SSH `10.15.19.82`)
   - `build_ubuntu_sdcard.sh` — builds the 6 GB bootable Ubuntu 24.04 Desktop microSD image
   - `fix_sdcard_desktop.sh` — enables LightDM autologin, `onboard`, and MAC-based USB NCM SSH (`10.15.19.82`)
   - `t385-charger-enable.sh` — pulls `SM5703 nCHGEN` (TLMM GPIO 129) LOW to enable real hardware charging (`STATUS3=0x03`) and triggers `UPower` updates (⚡ icon on GNOME/XFCE/Server)
+  - `to-kde` — switches `cache/extlinux/extlinux.conf` to KDE Plasma and reboots (POSIX `'\002'`)
   - `to-gnome` — switches `cache/extlinux/extlinux.conf` to GNOME and reboots (POSIX `'\002'`)
   - `to-server` — switches `cache/extlinux/extlinux.conf` to Server and reboots
   - `to-desktop` — switches `cache/extlinux/extlinux.conf` back to Desktop and reboots

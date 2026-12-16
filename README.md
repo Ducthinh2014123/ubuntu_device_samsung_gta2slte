@@ -21,6 +21,7 @@ Companion repositories (`ubuntu-24.04-server` branch):
   - `build_ubuntu_sdcard.sh` — builds the 6 GB bootable Ubuntu 24.04 Desktop microSD image
   - `fix_sdcard_desktop.sh` — enables LightDM autologin, `onboard`, and MAC-based USB NCM SSH (`10.15.19.82`)
   - `t385-charger-enable.sh` — pulls `SM5703 nCHGEN` (TLMM GPIO 129) LOW to enable real hardware charging (`STATUS3=0x03`) and triggers `UPower` updates (⚡ icon on GNOME/XFCE/Server)
+  - `otg-on` / `otg-off` — toggles `SM5703 OperationMode = 7` (`0x57` 5V OTG boost) vs `0x55` charging mode (use with `dr_mode = "host"` DTB)
   - `to-kde` — switches `cache/extlinux/extlinux.conf` to KDE Plasma and reboots (POSIX `'\002'`)
   - `to-gnome` — switches `cache/extlinux/extlinux.conf` to GNOME and reboots (POSIX `'\002'`)
   - `to-server` — switches `cache/extlinux/extlinux.conf` to Server and reboots

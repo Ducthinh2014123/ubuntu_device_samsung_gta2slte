@@ -1,0 +1,6 @@
+#!/bin/sh
+# Disable 5V USB OTG VBUS boost and restore SM5703 charging mode (0x55 + GPIO 129 LOW)
+set -e
+i2cset -f -y 7 0x49 0x0c 0x55
+systemctl start t385-charger-enable.service 2>/dev/null || true
+echo "USB OTG 5V boost disabled; charging mode restored."

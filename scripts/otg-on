@@ -1,0 +1,7 @@
+#!/bin/sh
+# Enable 5V USB OTG VBUS boost on SM-T385 (SM5703 OperationMode = 7 / 0x57)
+# Requires a kernel DTB with dr_mode = "host" on usb@78d9000.
+set -e
+systemctl stop t385-charger-enable.service 2>/dev/null || true
+i2cset -f -y 7 0x49 0x0c 0x57
+echo "USB OTG 5V boost enabled (SM5703 CNTL=0x57)."

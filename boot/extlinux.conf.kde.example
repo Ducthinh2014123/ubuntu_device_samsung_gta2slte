@@ -1,0 +1,7 @@
+timeout 1
+default ubuntu-kde
+label ubuntu-kde
+    linux /Image.gz
+    initrd /initrd.img
+    devicetree /dtbs/qcom/msm8917-samsung-gta2slte.dtb
+    append clk_ignore_unused pd_ignore_unused rw root=LABEL=kde-root rootwait console=tty0

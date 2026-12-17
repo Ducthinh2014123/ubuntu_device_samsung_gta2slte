@@ -2,10 +2,10 @@
 
 Device configs, triple-boot switcher scripts, and image builder for running **Ubuntu 24.04 (Noble) ARM64 Server** (`gta2slte-server`, ~179 MB RAM idle, ~569 MB disk) alongside **Ubuntu 24.04 Desktop** and **LineageOS 24.0** on **Samsung Galaxy Tab A 8.0 (2017) LTE (`SM-T385` / `gta2slte`)**.
 
-Companion repositories (`ubuntu-24.04-server` branch):
-- Kernel & DTS: [`ubuntu_kernel_samsung_msm8937`](https://github.com/Ducthinh2014123/ubuntu_kernel_samsung_msm8937) (`ubuntu-24.04-server` branch)
-- Firmware extractor & tools: [`ubuntu_vendor_samsung_gta2slte`](https://github.com/Ducthinh2014123/ubuntu_vendor_samsung_gta2slte) (`ubuntu-24.04-server` branch)
-- Release patches: [`ubuntu_patches_samsung_gta2slte`](https://github.com/Ducthinh2014123/ubuntu_patches_samsung_gta2slte) (`ubuntu-24.04-server` branch)
+Companion repositories (`ubuntu-24.04-phosh` branch):
+- Kernel & DTS: [`ubuntu_kernel_samsung_msm8937`](https://github.com/Ducthinh2014123/ubuntu_kernel_samsung_msm8937) (`ubuntu-24.04-phosh` branch)
+- Firmware extractor & tools: [`ubuntu_vendor_samsung_gta2slte`](https://github.com/Ducthinh2014123/ubuntu_vendor_samsung_gta2slte) (`ubuntu-24.04-phosh` branch)
+- Release patches: [`ubuntu_patches_samsung_gta2slte`](https://github.com/Ducthinh2014123/ubuntu_patches_samsung_gta2slte) (`ubuntu-24.04-phosh` branch)
 
 ## Contents
 
@@ -13,8 +13,9 @@ Companion repositories (`ubuntu-24.04-server` branch):
 - `boot/extlinux.conf.kde.example` — lowercase `lk2nd`-compatible `extlinux.conf` for KDE Plasma (`root=LABEL=kde-root`)
 - `boot/extlinux.conf.gnome.example` — lowercase `lk2nd`-compatible `extlinux.conf` for GNOME (`root=LABEL=gnome-root`)
 - `boot/extlinux.conf.server.example` — lowercase `lk2nd`-compatible `extlinux.conf` for Server (`root=LABEL=server-root`, `mmcblk1p3`)
-- `audio/HiFi.conf` — PipeWire/ALSA UCM config for the `NXP TFA9890` bottom loudspeaker (requires `qcom,sd-lines = <0>;` in the kernel DTS)
+- `audio/HiFi.conf` & `audio/gta2slte.conf` — PipeWire/ALSA UCM2 config for the `NXP TFA9890` bottom loudspeaker (requires `qcom,sd-lines = <0>;` in the kernel DTS)
 - `scripts/`
+  - `build_ubuntu_phosh_img.sh` & `pack_ubuntu_phosh_img.sh` — builds/packs the 3.2 GB minimal Ubuntu 24.04 **Phosh** Wayland tablet image (`phosh.service`, `WLR_RENDERER=gles2` Adreno 306 GPU, `GSK_RENDERER=cairo`, `phosh-osk-stub`, PipeWire UCM2, `SM5703 GPIO 129` 1.0A charging)
   - `build_ubuntu_kde_sdcard.sh` — builds the 4 GB minimal Ubuntu 24.04 **KDE Plasma** microSD image (includes `sd0.dtb`, `apnhlos`+`modem` firmware links, `SM5703 GPIO 129` charging fix, `LightDM`, `zram` 75%, PipeWire, `wcn36xx`, USB SSH `10.15.19.82`)
   - `build_ubuntu_gnome_sdcard.sh` — builds the 4 GB minimal Ubuntu 24.04 **GNOME** microSD image (`gnome-shell`, `gnome-session`, `gnome-control-center`, `gnome-terminal`, `nautilus`, `lightdm`, `zram-tools`, PipeWire, `wcn36xx`, USB SSH `10.15.19.82`)
   - `build_ubuntu_server_sdcard.sh` — builds the 2 GB minimal headless Ubuntu 24.04 Server microSD image (`openssh-server`, `avahi-daemon`, `wcn36xx`, `htop`, `tmux`, `git`, `ufw`, `zram-tools`, MAC-matching USB SSH `10.15.19.82`)

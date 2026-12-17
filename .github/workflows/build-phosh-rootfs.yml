@@ -46,7 +46,7 @@ jobs:
               openssh-server avahi-daemon network-manager wpasupplicant \
               iproute2 iputils-ping curl wget git htop nano \
               zram-tools i2c-tools gpiod python3 upower iio-sensor-proxy \
-              phosh-core phoc phosh-osk-stub phosh-mobile-settings greetd \
+              phosh-core phoc phosh-osk-stub phosh-mobile-settings \
               gnome-control-center nautilus gnome-console xdg-desktop-portal-gtk \
               adwaita-icon-theme hicolor-icon-theme fonts-noto-core librsvg2-common \
               mesa-utils libgl1-mesa-dri \
@@ -61,7 +61,7 @@ jobs:
           echo "ubuntu:ubuntu" | chpasswd
           echo "root:ubuntu" | chpasswd
 
-          systemctl enable ssh avahi-daemon NetworkManager bluetooth greetd || true
+          systemctl enable ssh avahi-daemon NetworkManager bluetooth phosh || true
           apt-get clean
           rm -rf /var/lib/apt/lists/*
           CHROOT

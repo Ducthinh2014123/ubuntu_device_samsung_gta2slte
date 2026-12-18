@@ -1,0 +1,83 @@
+name: Build Ubuntu 24.04 Plasma Mobile ARM64 Rootfs
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-kde-mobile-rootfs:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Install debootstrap
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends debootstrap
+
+      - name: Build Ubuntu 24.04 (Noble) Plasma Mobile ARM64 rootfs
+        run: |
+          ROOT=/tmp/rootfs-kde-mobile
+          OUT="${GITHUB_WORKSPACE}/ubuntu-24.04-kde-mobile-arm64-rootfs.tar.gz"
+
+          sudo rm -rf "$ROOT"
+          sudo debootstrap --arch=arm64 --variant=minbase noble "$ROOT" http://ports.ubuntu.com/ubuntu-ports
+
+          sudo tee "$ROOT/etc/apt/sources.list" >/dev/null <<'APT'
+          deb http://ports.ubuntu.com/ubuntu-ports noble main restricted universe multiverse
+          deb http://ports.ubuntu.com/ubuntu-ports noble-updates main restricted universe multiverse
+          deb http://ports.ubuntu.com/ubuntu-ports noble-security main restricted universe multiverse
+          APT
+
+          echo "gta2slte-kde-mobile" | sudo tee "$ROOT/etc/hostname" >/dev/null
+          printf "127.0.0.1 localhost\n127.0.1.1 gta2slte-kde-mobile\n" | sudo tee "$ROOT/etc/hosts" >/dev/null
+          echo "nameserver 8.8.8.8" | sudo tee "$ROOT/etc/resolv.conf" >/dev/null
+          printf '#!/bin/sh\nexit 101\n' | sudo tee "$ROOT/usr/sbin/policy-rc.d" >/dev/null
+          sudo chmod +x "$ROOT/usr/sbin/policy-rc.d"
+
+          sudo mount --bind /dev "$ROOT/dev"
+          sudo mount --bind /dev/pts "$ROOT/dev/pts"
+          sudo mount -t proc proc "$ROOT/proc"
+          sudo mount -t sysfs sysfs "$ROOT/sys"
+
+          sudo chroot "$ROOT" /bin/bash -e <<'CHROOT'
+          export DEBIAN_FRONTEND=noninteractive
+          apt-get update
+          apt-get install -y --no-install-recommends \
+              systemd systemd-sysv systemd-timesyncd udev kmod sudo locales tzdata ca-certificates dbus-x11 dbus-user-session rtkit \
+              initramfs-tools dosfstools parted e2fsprogs rsync \
+              openssh-server avahi-daemon network-manager wpasupplicant \
+              iproute2 iputils-ping curl wget git htop nano \
+              zram-tools i2c-tools gpiod python3 upower iio-sensor-proxy \
+              lightdm lightdm-gtk-greeter xwayland \
+              plasma-mobile plasma-mobile-tweaks plasma-workspace-wayland kwin-wayland maliit-keyboard \
+              plasma-nm plasma-pa powerdevil bluedevil systemsettings konsole dolphin \
+              breeze breeze-icon-theme hicolor-icon-theme fonts-noto-core librsvg2-common \
+              mesa-utils libgl1-mesa-dri \
+              pipewire pipewire-pulse pipewire-alsa wireplumber alsa-utils alsa-ucm-conf \
+              bluez rfkill
+
+          echo "en_US.UTF-8 UTF-8" > /etc/locale.gen
+          locale-gen
+          update-locale LANG=en_US.UTF-8
+
+          echo "/usr/sbin/lightdm" > /etc/X11/default-display-manager
+
+          id ubuntu >/dev/null 2>&1 || useradd -m -s /bin/bash -G sudo,netdev,video,audio,render,plugdev,i2c,bluetooth ubuntu
+          echo "ubuntu:ubuntu" | chpasswd
+          echo "root:ubuntu" | chpasswd
+
+          systemctl enable ssh avahi-daemon systemd-timesyncd NetworkManager bluetooth lightdm || true
+          apt-get clean
+          rm -rf /var/lib/apt/lists/*
+          CHROOT
+
+          sudo umount -lf "$ROOT/dev/pts" "$ROOT/dev" "$ROOT/proc" "$ROOT/sys"
+          sudo rm -f "$ROOT/usr/sbin/policy-rc.d"
+          sudo tar --numeric-owner -czf "$OUT" -C "$ROOT" .
+          sudo rm -rf "$ROOT"
+          ls -lh "$OUT"
+
+      - name: Upload Plasma Mobile rootfs artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ubuntu-24.04-kde-mobile-arm64-rootfs
+          path: ubuntu-24.04-kde-mobile-arm64-rootfs.tar.gz
+          retention-days: 7

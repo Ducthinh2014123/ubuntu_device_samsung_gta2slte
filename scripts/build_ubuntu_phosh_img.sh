@@ -110,7 +110,7 @@ cp "$DTB_SRC" "$ROOTFS/boot/dtbs/qcom/msm8917-samsung-gta2slte.dtb"
 cp -a "$OUT_DIR/lib/modules/$KVER" "$ROOTFS/lib/modules/"
 
 for f in WCNSS_qcom_wlan_nv.bin WCNSS_cfg.dat WCNSS_wlan_dictionary.dat WCNSS_qcom_cfg.ini; do
-    for d in "$PMOS_DIR/device" "$WORK_DIR/rootfs-kde/lib/firmware/wlan/prima" "$WORK_DIR/rootfs/lib/firmware/wlan/prima"; do
+    for d in "$PMOS_DIR/device" "$WORK_DIR/fw-backup/wlan/prima" "$WORK_DIR/rootfs-kde/lib/firmware/wlan/prima" "$WORK_DIR/rootfs/lib/firmware/wlan/prima"; do
         if [[ -f "$d/$f" ]]; then
             cp "$d/$f" "$ROOTFS/lib/firmware/wlan/prima/"
             break
@@ -119,7 +119,7 @@ for f in WCNSS_qcom_wlan_nv.bin WCNSS_cfg.dat WCNSS_wlan_dictionary.dat WCNSS_qc
 done
 
 for fw in a300_pm4.fw a300_pfp.fw; do
-    for d in "$WORK_DIR/rootfs-kde/lib/firmware/qcom" "$WORK_DIR/rootfs-gnome/lib/firmware/qcom" "/lib/firmware/qcom"; do
+    for d in "$WORK_DIR/fw-backup/qcom" "$WORK_DIR/rootfs-kde/lib/firmware/qcom" "$WORK_DIR/rootfs-gnome/lib/firmware/qcom" "/lib/firmware/qcom"; do
         if [[ -f "$d/$fw" ]]; then
             cp "$d/$fw" "$ROOTFS/lib/firmware/qcom/$fw"
             ln -sf "/lib/firmware/qcom/$fw" "$ROOTFS/lib/firmware/$fw"

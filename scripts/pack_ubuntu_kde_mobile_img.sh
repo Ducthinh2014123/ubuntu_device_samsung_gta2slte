@@ -97,6 +97,13 @@ autologin-user-timeout=0
 user-session=$SESSION_NAME
 EOF
 
+cat >> "$ROOTFS/etc/environment" << 'EOF'
+KWIN_COMPOSE=O2ES
+KWIN_DRM_NO_AMS=1
+KWIN_DRM_USE_MODIFIERS=0
+KWIN_DRM_NO_DIRECT_SCANOUT=1
+EOF
+
 mkdir -p "$ROOTFS/etc/NetworkManager/conf.d"
 printf "[connection]\nwifi.powersave = 2\n" > "$ROOTFS/etc/NetworkManager/conf.d/wifi-powersave.conf"
 printf "[keyfile]\nunmanaged-devices=interface-name:usb0;interface-name:enxdeadbeefcafe;mac:de:ad:be:ef:ca:fe\n" > "$ROOTFS/etc/NetworkManager/conf.d/99-unmanaged-usb0.conf"

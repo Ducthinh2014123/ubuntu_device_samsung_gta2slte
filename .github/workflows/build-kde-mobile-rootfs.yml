@@ -48,7 +48,7 @@ jobs:
               zram-tools i2c-tools gpiod python3 upower iio-sensor-proxy \
               lightdm lightdm-gtk-greeter xwayland \
               plasma-mobile plasma-mobile-tweaks plasma-workspace-wayland kwin-wayland maliit-keyboard \
-              plasma-nm plasma-pa powerdevil bluedevil systemsettings konsole dolphin \
+              plasma-nm plasma-pa powerdevil bluedevil systemsettings konsole dolphin qml-module-org-kde-qqc2desktopstyle \
               breeze breeze-icon-theme hicolor-icon-theme fonts-noto-core librsvg2-common \
               mesa-utils libgl1-mesa-dri \
               pipewire pipewire-pulse pipewire-alsa wireplumber alsa-utils alsa-ucm-conf \

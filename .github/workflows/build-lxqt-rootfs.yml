@@ -41,7 +41,7 @@ jobs:
           export DEBIAN_FRONTEND=noninteractive
           apt-get update
           apt-get install -y --no-install-recommends \
-              systemd systemd-sysv systemd-timesyncd udev kmod sudo locales tzdata ca-certificates dbus-x11 \
+              systemd systemd-sysv systemd-timesyncd udev kmod sudo locales tzdata ca-certificates dbus-x11 dbus-user-session rtkit \
               initramfs-tools dosfstools parted e2fsprogs rsync \
               openssh-server avahi-daemon network-manager network-manager-gnome wpasupplicant \
               iproute2 iputils-ping curl wget git htop nano \

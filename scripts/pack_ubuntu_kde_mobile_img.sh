@@ -104,6 +104,22 @@ KWIN_DRM_USE_MODIFIERS=0
 KWIN_DRM_NO_DIRECT_SCANOUT=1
 EOF
 
+# Prevent suspend (stmfts touchscreen does not resume cleanly after suspend-to-RAM)
+for target in sleep.target suspend.target hibernate.target hybrid-sleep.target; do
+    ln -sf /dev/null "$ROOTFS/etc/systemd/system/$target"
+done
+
+# Default landscape orientation (90 deg right) on Plasma Mobile login
+mkdir -p "$ROOTFS/home/ubuntu/.config/autostart"
+cat > "$ROOTFS/home/ubuntu/.config/autostart/t385-landscape.desktop" << 'EOF'
+[Desktop Entry]
+Type=Application
+Name=SM-T385 Landscape Orientation
+Exec=sh -c "sleep 4 && QT_QPA_PLATFORM=wayland kscreen-doctor output.DSI-1.rotation.right"
+X-KDE-autostart-after=panel
+EOF
+chown -R 1000:1000 "$ROOTFS/home/ubuntu/.config"
+
 mkdir -p "$ROOTFS/etc/NetworkManager/conf.d"
 printf "[connection]\nwifi.powersave = 2\n" > "$ROOTFS/etc/NetworkManager/conf.d/wifi-powersave.conf"
 printf "[keyfile]\nunmanaged-devices=interface-name:usb0;interface-name:enxdeadbeefcafe;mac:de:ad:be:ef:ca:fe\n" > "$ROOTFS/etc/NetworkManager/conf.d/99-unmanaged-usb0.conf"
